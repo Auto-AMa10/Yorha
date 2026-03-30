@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background: hsl(0 0% 8%);
+  --color-foreground: hsl(0 0% 85%);
+
+  --color-card: hsl(0 0% 10%);
+  --color-card-foreground: hsl(0 0% 85%);
+
+  --color-popover: hsl(0 0% 10%);
+  --color-popover-foreground: hsl(0 0% 85%);
+
+  --color-primary: hsl(40 30% 66%);
+  --color-primary-foreground: hsl(0 0% 8%);
+
+  --color-secondary: hsl(0 0% 14%);
+  --color-secondary-foreground: hsl(0 0% 75%);
+
+  --color-muted: hsl(0 0% 14%);
+  --color-muted-foreground: hsl(0 0% 50%);
+
+  --color-accent: hsl(40 30% 66%);
+  --color-accent-foreground: hsl(0 0% 8%);
+
+  --color-destructive: hsl(0 60% 50%);
+  --color-destructive-foreground: hsl(0 0% 95%);
+
+  --color-border: hsl(0 0% 22%);
+  --color-input: hsl(0 0% 18%);
+  --color-ring: hsl(40 30% 66%);
+
+  --radius: 0px;
+
+  --color-panel-bg: hsl(0 0% 6%);
+  --color-panel-border: hsl(0 0% 20%);
+  --color-panel-header: hsl(0 0% 12%);
+  --color-highlight: hsl(40 30% 66%);
+  --color-highlight-dim: hsl(40 20% 40%);
+  --color-text-dim: hsl(0 0% 45%);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 85%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 85%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 85%;
+
+    --primary: 40 30% 66%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 75%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 50%;
+
+    --accent: 40 30% 66%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 0 0% 22%;
+    --input: 0 0% 18%;
+    --ring: 40 30% 66%;
+
+    --radius: 0px;
+
+    --panel-bg: 0 0% 6%;
+    --panel-border: 0 0% 20%;
+    --panel-header: 0 0% 12%;
+    --highlight: 40 30% 66%;
+    --highlight-dim: 40 20% 40%;
+    --text-dim: 0 0% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    font-family: 'JetBrains Mono', monospace;
+    cursor: none;
+  }
+
+  ::selection {
+    background: hsl(40 30% 66% / 0.3);
+    color: hsl(0 0% 95%);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(0 0% 8%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 25%);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(40 30% 66%);
+  }
+}
+
+@layer components {
+  .nier-panel {
+    @apply border bg-[hsl(var(--panel-bg))];
+    border-color: hsl(var(--panel-border));
+    border-radius: 0;
+  }
+
+  .nier-panel-header {
+    @apply px-4 py-2 border-b text-xs uppercase tracking-widest text-muted-foreground;
+    background: hsl(var(--panel-header));
+    border-color: hsl(var(--panel-border));
+  }
+
+  .nier-btn {
+    @apply border px-6 py-2 text-xs uppercase tracking-widest text-foreground transition-all duration-200;
+    border-color: hsl(var(--panel-border));
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .nier-btn:hover {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-color: hsl(var(--primary));
+  }
+
+  .nier-separator {
+    @apply w-full h-px my-4;
+    background: hsl(var(--panel-border));
+  }
+
+  .nier-label {
+    @apply text-xs uppercase tracking-widest text-muted-foreground;
+  }
+
+  .nier-value {
+    @apply text-sm text-foreground;
+  }
+
+  .nier-data-row {
+    @apply flex justify-between items-center py-2 border-b;
+    border-color: hsl(var(--panel-border));
+  }
+
+  .nier-nav-item {
+    @apply w-full text-left px-4 py-3 text-xs uppercase tracking-widest transition-all duration-150 text-muted-foreground;
+    border-left: 2px solid transparent;
+  }
+
+  .nier-nav-item:hover {
+    @apply text-foreground;
+    border-left: 2px solid hsl(var(--primary));
+    background: hsl(var(--primary) / 0.05);
+  }
+
+  .nier-nav-item.active {
+    @apply text-foreground;
+    border-left: 2px solid hsl(var(--primary));
+    background: hsl(var(--primary) / 0.1);
+  }
+
+  .glitch-cursor {
+    @apply inline-block w-2 h-4 ml-1 align-middle;
+    background: hsl(var(--primary));
+    animation: blink-cursor 0.8s step-end infinite;
+  }
+
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .scanline {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(0 0% 0% / 0.03) 2px,
+      hsl(0 0% 0% / 0.03) 4px
+    );
+  }
+}
