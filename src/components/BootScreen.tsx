@@ -40,7 +40,7 @@ export default function BootScreen({ onComplete }: BootScreenProps) {
             setTimeout(onComplete, 1000);
           }}
         >
-          <source src="/src/assets/Loading.mp4" type="video/mp4" />
+          <source src="/Loading.mp4" type="video/mp4" />
         </video>
       </div>
     </div>
